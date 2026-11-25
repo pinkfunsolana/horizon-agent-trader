@@ -83,13 +83,28 @@ exactly as the demo does. Testnet pool prices (~74 USDT/WHSK) are arbitrary test
 
 ## Demo evidence
 
-The full flow was executed end-to-end on an **Anvil fork of the public testnet** (identical code,
-identical pool state, fork-funded wallets) — 3 strategy trades (2 BUY, 1 SELL), plus revert proofs
-for the cooldown, pause, and no-signal gates. Full tx-by-tx log: **`deployments/DEMO-LOG.md`**.
+The full flow was executed end-to-end **twice**:
+
+1. On an **Anvil fork of the public testnet** (identical code, identical pool state, fork-funded
+   wallets) — 3 strategy trades (2 BUY, 1 SELL), plus revert proofs for the cooldown, pause, and
+   no-signal gates. Full tx-by-tx log: **`deployments/DEMO-LOG.md`**.
+2. On the **public testnet itself** (25 Nov 2026) — vault deployed, funded, and the agent staged
+   a dislocation that the vault traded against with a real on-chain BUY. Full tx-by-tx log with
+   explorer links: **`deployments/PUBLIC-RUN.md`**.
+
+**Public testnet deployment (chain 133):**
+
+| | |
+|---|---|
+| AgentVault | `0xFcCB5561732d12F054c09CbB4d4fF5D42054A3eB` |
+| Deployer / owner | `0xF581F7BFe1B68E93C56F0f23cF2De480EbA8925D` |
+| Agent | `0x366adD307862af56b4149D7A6eac812485daD885` |
+| Explorer | https://testnet-explorer.hskchain.net/address/0xFcCB5561732d12F054c09CbB4d4fF5D42054A3eB |
 
 To replay on the **public testnet** (identical commands, real explorer links), the only manual
-step is claiming the official faucet (reCAPTCHA-protected, 1 HSK/address/day) for the two project
-wallets, then:
+step is claiming the official faucet (reCAPTCHA-protected; observed drip 0.1 HSK/address on
+2026-11-25, so the replay amounts in the script may need scaling to the actual balance) for the
+two project wallets, then:
 
 ```bash
 bash scripts/run_public_demo.sh
@@ -138,7 +153,7 @@ src/AgentVault.sol      the vault (strategy + risk engine)
 src/TickMath.sol        vendored Uniswap V3 TickMath (GPL-2.0-or-later, attributed)
 agent/agent.py          agent client + conversational interface
 scripts/run_public_demo.sh   one-command public-testnet replay
-deployments/            fork demo addresses + full DEMO-LOG.md
+deployments/            fork demo log (DEMO-LOG.md) + public testnet run (PUBLIC-RUN.md)
 ```
 
 ## AI-use disclosure
