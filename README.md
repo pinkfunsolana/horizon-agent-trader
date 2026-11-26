@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.webp" alt="Horizon Agent Trader" width="240">
+</p>
+
 # Horizon Agent Trader
 
 **An AI trading agent for HSKSwap whose risk rules live on-chain, in the vault — not in the bot.**
